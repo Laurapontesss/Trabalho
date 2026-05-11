@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Climed - Chat</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body onload="verificar()" style="height:100vh; overflow:hidden;">
+ 
+  <header class="home-header">
+    <div class="header-logo">
+      <div>
+        <span class="header-brand-name">Climed</span>
+        <span class="header-sub">Área de Atendimento</span>
+      </div>
+    </div>
+    <div class="header-right">
+      <span class="header-usuario">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16">
+          <circle cx="12" cy="8" r="4"/>
+          <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
+        </svg>
+        <span id="usuario-nome"></span>
+      </span>
+      <button class="btn-sair" onclick="sair()">Sair</button>
+    </div>
+  </header>
+ 
+  <div class="chat-layout">
+ 
+    <aside class="sidebar">
+      <h3>Canais de Chat</h3>
+      <button class="chat-btn" data-chat="Recepcao" onclick="trocarChat('Recepcao')">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <span>Recepção</span>
+      </button>
+      <button class="chat-btn" data-chat="Medicos" onclick="trocarChat('Medicos')">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+        <span>Plantão Médico</span>
+      </button>
+      <button class="chat-btn" data-chat="Duvidas" onclick="trocarChat('Duvidas')">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        <span>Dúvidas</span>
+      </button>
+    </aside>
+ 
+    <div class="chat-area">
+      <div id="box">
+        <p class="chat-placeholder">Selecione um canal para iniciar o atendimento.</p>
+      </div>
+      <div class="input-area">
+        <input type="text" id="msg" placeholder="Escreva sua mensagem...">
+        <button class="btn-send" onclick="enviar()">Enviar</button>
+      </div>
+    </div>
+ 
+  </div>
+ 
+<footer class="home-footer">
+<img src="logo-ifrn.png" alt="IFRN Santa Cruz" class="ifrn-logo-footer">
+<p>IFRN - campus Santa Cruz</p>
+<p>Trabalho de Programação para Internet | Prof. Marcelo Figueiredo Barbosa Júnior</p>
+</footer>
+ 
+  <script src="script.js"></script>
+</body>
+</html>
